@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Caca</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+    body { margin:0; font-family:'Inter', sans-serif; background:#fff; color:#222; line-height:1.6; scroll-behavior:smooth; }
+    a { text-decoration:none; color:#1a73e8; }
+    a:hover { text-decoration:underline; }
+    header { text-align:center; padding:120px 20px; background:#f9f9f9; }
+    h1 { font-size:3rem; margin-bottom:10px; }
+    h2 { font-size:2rem; margin-bottom:12px; text-align:center; }
+    p { font-size:1rem; color:#555; }
+    .btn { display:inline-block; padding:12px 24px; background:#1a73e8; color:#fff; border-radius:8px; margin-top:16px; font-weight:500; }
+    nav { position:fixed; top:0; width:100%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.08); padding:12px 20px; z-index:1000; display:flex; justify-content:center; gap:20px; font-weight:500; }
+    .content { max-width:1000px; margin:auto; padding:60px 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+    .card { border:1px solid #e0e0e0; border-radius:16px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.05); opacity:0; transform:translateY(20px); transition: all 0.5s ease; cursor:pointer; }
+    .section { margin-bottom:80px; }
+    footer { text-align:center; padding:40px 20px; border-top:1px solid #e0e0e0; color:#555; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#landing">Landing Page</a>
+  <a href="#personal">Personal Website</a>
+  <a href="#kelas">Website Kelas</a>
+  <a href="#branding">Branding Website</a>
+</nav>
+
+<header>
+  <h1>Caca</h1>
+  <p>Selamat datang di portfolio saya. Saya ingin menceritakan project dan konsep website yang bisa saya buat. Silakan scroll untuk melihat lebih lanjut.</p>
+</header>
+
+<div class="content" id="portfolio">
+  <h2>Portfolio Overview</h2>
+  <div class="grid">
+    <div class="card" onclick="document.getElementById('landing').scrollIntoView({behavior:'smooth'})">
+      <h3>Landing Page & Informational</h3>
+      <p>Saya dapat membuat website yang menyampaikan informasi secara jelas dan rapi, cocok untuk bisnis atau project personal.</p>
+    </div>
+    <div class="card" onclick="document.getElementById('personal').scrollIntoView({behavior:'smooth'})">
+      <h3>Personal Website & Portfolio</h3>
+      <p>Saya membuat website untuk menampilkan profil, skill, dan project saya agar mudah dipahami pengunjung.</p>
+    </div>
+    <div class="card" onclick="document.getElementById('kelas').scrollIntoView({behavior:'smooth'})">
+      <h3>Website Kelas & Dokumentasi</h3>
+      <p>Saya dapat membuat website dokumentasi kelas, galeri foto, jadwal, dan yearbook digital untuk memudahkan siswa.</p>
+    </div>
+    <div class="card" onclick="document.getElementById('branding').scrollIntoView({behavior:'smooth'})">
+      <h3>Simple Branding Website</h3>
+      <p>Saya bisa membuat branding website clean dan profesional untuk personal maupun bisnis kecil.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content section card" id="landing">
+  <h2>Landing Page & Informational</h2>
+  <p>Saya ingin menceritakan bagaimana saya membuat Landing Page yang rapi. Website ini menampilkan informasi penting dengan layout clean dan mudah dinavigasi. Pengunjung bisa langsung memahami inti informasi dan menemukan call-to-action yang jelas.</p>
+</div>
+
+<div class="content section card" id="personal">
+  <h2>Personal Website & Portfolio</h2>
+  <p>Saya membuat Personal Website untuk menampilkan profil, skill, dan project saya. Dengan desain minimalis dan rapi, pengunjung dapat melihat kemampuan saya dengan jelas, sehingga project saya tersampaikan dengan baik.</p>
+</div>
+
+<div class="content section card" id="kelas">
+  <h2>Website Kelas & Dokumentasi</h2>
+  <p>Saya juga dapat membuat Website Kelas untuk mendokumentasikan kegiatan, jadwal, dan galeri foto. Website ini membantu siswa mengakses informasi kelas dengan mudah dan menjaga momen penting agar tersimpan rapi dalam format digital.</p>
+</div>
+
+<div class="content section card" id="branding">
+  <h2>Simple Branding Website</h2>
+  <p>Saya bisa membuat Simple Branding Website yang menampilkan identitas brand, layanan, dan kontak. Desainnya clean, profesional, dan mudah dipahami pengunjung, cocok untuk branding personal atau bisnis kecil.</p>
+</div>
+
+<footer>
+  <p>&copy; 2026 Caca | Email: <a href="mailto:anisanurrhamadhani@gmail.com">anisanurrhamadhani@gmail.com</a></p>
+</footer>
+
+<script>
+  // Animasi smooth muncul saat scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
